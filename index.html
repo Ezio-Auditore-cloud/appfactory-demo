@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Austin Family Wellness Center</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  /* ── Page ── */
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f5f5f5; color: #333; }
+
+  /* ── Header ── */
+  header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 0; }
+  .header-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 40px; font-size: 13px; color: #a0a0b0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .header-top a { color: #E94560; text-decoration: none; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; }
+  .logo { font-size: 22px; font-weight: 800; }
+  .logo span { color: #E94560; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: #ccc; text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a:hover { color: #E94560; }
+  .nav-cta { background: #E94560; color: #fff; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; transition: background 0.2s; }
+  .nav-cta:hover { background: #c23152; }
+
+  /* ── Hero ── */
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%); color: #fff; padding: 80px 40px; text-align: center; }
+  .hero h1 { font-size: 42px; margin-bottom: 16px; line-height: 1.2; }
+  .hero h1 span { color: #E94560; }
+  .hero p { font-size: 18px; color: #a0a0b0; max-width: 600px; margin: 0 auto 30px; }
+  .hero-btn { display: inline-block; background: #E94560; color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+  .hero-btn:hover { background: #c23152; }
+
+  /* ── Services ── */
+  .services { padding: 60px 40px; max-width: 1100px; margin: 0 auto; }
+  .services h2 { font-size: 28px; text-align: center; margin-bottom: 40px; color: #1a1a2e; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .service-card { background: #fff; border-radius: 10px; padding: 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); transition: transform 0.2s; }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-icon { font-size: 36px; margin-bottom: 12px; }
+  .service-card h3 { font-size: 18px; margin-bottom: 8px; color: #1a1a2e; }
+  .service-card p { font-size: 14px; color: #666; line-height: 1.5; }
+  .service-card .price { color: #E94560; font-weight: 700; font-size: 16px; margin-top: 10px; }
+
+  /* ── Info Bar ── */
+  .info-bar { background: #1a1a2e; color: #fff; padding: 40px; display: flex; justify-content: space-around; text-align: center; }
+  .info-item .num { font-size: 32px; font-weight: 800; color: #E94560; }
+  .info-item .label { font-size: 13px; color: #a0a0b0; margin-top: 4px; }
+
+  /* ── Hours ── */
+  .hours-section { padding: 50px 40px; max-width: 800px; margin: 0 auto; text-align: center; }
+  .hours-section h2 { font-size: 24px; margin-bottom: 20px; color: #1a1a2e; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 400px; margin: 0 auto; text-align: left; font-size: 15px; }
+  .hours-grid .day { color: #333; font-weight: 600; }
+  .hours-grid .time { color: #666; }
+
+  /* ── Footer ── */
+  footer { background: #0a0a0a; color: #a0a0b0; padding: 30px 40px; text-align: center; font-size: 13px; }
+  footer a { color: #E94560; text-decoration: none; }
+
+  /* ── Chat Widget ── */
+  .chat-bubble { position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; background: #E94560; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 20px rgba(233,69,96,0.4); z-index: 1000; transition: transform 0.2s; }
+  .chat-bubble:hover { transform: scale(1.1); }
+  .chat-bubble svg { width: 28px; height: 28px; fill: #fff; }
+
+  .chat-window { position: fixed; bottom: 96px; right: 24px; width: 370px; max-height: 520px; background: #fff; border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.15); z-index: 1000; display: none; flex-direction: column; overflow: hidden; }
+  .chat-window.open { display: flex; }
+
+  .chat-header { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: #fff; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .chat-avatar { width: 36px; height: 36px; background: #E94560; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .chat-header-text h4 { font-size: 14px; margin-bottom: 2px; }
+  .chat-header-text p { font-size: 11px; color: #a0a0b0; }
+  .chat-close { margin-left: auto; background: none; border: none; color: #a0a0b0; font-size: 20px; cursor: pointer; }
+
+  .chat-messages { flex: 1; padding: 16px; overflow-y: auto; max-height: 340px; background: #f9f9fb; }
+  .msg { margin-bottom: 12px; display: flex; flex-direction: column; }
+  .msg.bot { align-items: flex-start; }
+  .msg.user { align-items: flex-end; }
+  .msg .bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.5; }
+  .msg.bot .bubble { background: #1a1a2e; color: #e0e0e0; border-bottom-left-radius: 4px; }
+  .msg.user .bubble { background: #E94560; color: #fff; border-bottom-right-radius: 4px; }
+  .msg .time { font-size: 10px; color: #999; margin-top: 3px; }
+  .typing { display: none; padding: 0 16px 8px; }
+  .typing.show { display: block; }
+  .typing span { font-size: 12px; color: #999; }
+
+  .chat-input { display: flex; padding: 12px; border-top: 1px solid #eee; gap: 8px; background: #fff; }
+  .chat-input input { flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 10px 16px; font-size: 13px; outline: none; }
+  .chat-input input:focus { border-color: #E94560; }
+  .chat-input button { background: #E94560; color: #fff; border: none; border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .chat-input button:hover { background: #c23152; }
+  .chat-input button svg { width: 16px; height: 16px; fill: #fff; }
+
+  /* ── Powered by badge ── */
+  .powered-by { text-align: center; padding: 6px; font-size: 10px; color: #999; background: #f9f9fb; border-top: 1px solid #eee; }
+  .powered-by a { color: #E94560; text-decoration: none; font-weight: 600; }
+
+  /* ── Quick replies ── */
+  .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+  .quick-reply { background: #fff; border: 1px solid #E94560; color: #E94560; padding: 6px 12px; border-radius: 16px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+  .quick-reply:hover { background: #E94560; color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="header-top">
+    <span>Austin, TX | <a href="tel:512-555-0199">(512) 555-0199</a> | <a href="mailto:hello@austinfamilywellness.com">hello@austinfamilywellness.com</a></span>
+    <span>Open Today: 9:00 AM - 6:00 PM</span>
+  </div>
+  <nav>
+    <div class="logo">Austin Family <span>Wellness</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#hours">Hours</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#" class="nav-cta">Book Appointment</a>
+  </nav>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <h1>Your Family's Health &<br/><span>Wellness Journey</span> Starts Here</h1>
+  <p>Comprehensive dental care, relaxing spa treatments, and personalized fitness programs — all under one roof in Austin, TX.</p>
+  <a href="#" class="hero-btn">Schedule a Free Consultation</a>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<div class="services" id="services">
+  <h2>Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🦷</div>
+      <h3>Dental Care</h3>
+      <p>Cleanings, whitening, root canals, and cosmetic dentistry for the whole family.</p>
+      <div class="price">Starting at $99</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <h3>Spa & Massage</h3>
+      <p>Deep tissue, Swedish, hot stone massage. Facials, body wraps, and aromatherapy.</p>
+      <div class="price">Starting at $79</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💪</div>
+      <h3>Fitness Training</h3>
+      <p>Personal training, group classes, HIIT, yoga, and nutrition coaching.</p>
+      <div class="price">$49/month</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👶</div>
+      <h3>Pediatric Services</h3>
+      <p>Kid-friendly dental cleanings, youth fitness programs, and family wellness packages.</p>
+      <div class="price">Starting at $79</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🐕</div>
+      <h3>Pet-Friendly</h3>
+      <p>Well-behaved pets are welcome in our spa and fitness areas. Water bowls provided!</p>
+      <div class="price">No extra charge</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📅</div>
+      <h3>Online Booking</h3>
+      <p>Book any service 24/7 through our website or just ask our AI chat assistant below!</p>
+      <div class="price">Book anytime</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ STATS ═══ -->
+<div class="info-bar">
+  <div class="info-item"><div class="num">15+</div><div class="label">Years in Austin</div></div>
+  <div class="info-item"><div class="num">12,000+</div><div class="label">Happy Clients</div></div>
+  <div class="info-item"><div class="num">4.9★</div><div class="label">Google Rating</div></div>
+  <div class="info-item"><div class="num">24/7</div><div class="label">AI Chat Support</div></div>
+</div>
+
+<!-- ═══ HOURS ═══ -->
+<div class="hours-section" id="hours">
+  <h2>Hours & Location</h2>
+  <div class="hours-grid">
+    <div class="day">Monday - Friday</div><div class="time">9:00 AM - 6:00 PM</div>
+    <div class="day">Saturday</div><div class="time">10:00 AM - 4:00 PM</div>
+    <div class="day">Sunday</div><div class="time">Closed</div>
+  </div>
+  <p style="margin-top: 20px; color: #666;">📍 1234 South Congress Ave, Austin, TX 78704</p>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contact">
+  <p>Austin Family Wellness Center | 1234 S Congress Ave, Austin TX 78704 | (512) 555-0199</p>
+  <p style="margin-top: 8px;">AI Chat powered by <a href="https://ezio-auditore-cloud.github.io/appfactory-onboard">App Factory</a></p>
+</footer>
+
+<!-- ═══ CHAT WIDGET ═══ -->
+<div class="chat-bubble" id="chatBubble" onclick="toggleChat()">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+</div>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-text">
+      <h4>Austin Wellness AI</h4>
+      <p>Typically replies instantly</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">
+      <div class="bubble">Hi there! 👋 Welcome to Austin Family Wellness Center. I can help with hours, services, pricing, booking, and more. What can I help you with?</div>
+    </div>
+  </div>
+
+  <div class="typing" id="typing"><span>Austin Wellness AI is typing...</span></div>
+
+  <div class="quick-replies" id="quickReplies">
+    <div class="quick-reply" onclick="sendQuick('What are your hours?')">Hours</div>
+    <div class="quick-reply" onclick="sendQuick('How much does a dental cleaning cost?')">Pricing</div>
+    <div class="quick-reply" onclick="sendQuick('Can I book an appointment?')">Book</div>
+    <div class="quick-reply" onclick="sendQuick('Are you dog friendly?')">Pet Policy</div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+    <button onclick="sendMessage()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+
+  <div class="powered-by">Powered by <a href="https://ezio-auditore-cloud.github.io/appfactory-onboard">App Factory AI</a></div>
+</div>
+
+<script>
+// ── Chat Logic ──
+const responses = {
+  hours: {
+    patterns: ["hours", "open", "close", "when", "schedule", "time"],
+    reply: "We're open Monday-Friday 9:00 AM - 6:00 PM, and Saturday 10:00 AM - 4:00 PM. We're closed on Sundays. Would you like to book an appointment?"
+  },
+  pricing_dental: {
+    patterns: ["dental", "cleaning", "teeth", "whitening", "root canal", "crown"],
+    reply: "Here's our dental pricing:\n\n• Routine Cleaning: $99\n• Deep Cleaning: $199\n• Teeth Whitening: $299\n• Root Canal: $800-1,200\n• Crown: $900-1,400\n\nWe accept most major insurance plans including Aetna, Blue Cross, Cigna, and Delta Dental. Want to schedule an appointment?"
+  },
+  pricing_spa: {
+    patterns: ["massage", "spa", "facial", "body wrap", "aromatherapy", "relaxation"],
+    reply: "Our spa services:\n\n• Swedish Massage (60 min): $79\n• Deep Tissue (60 min): $99\n• Hot Stone (90 min): $129\n• Facial: $89\n• Body Wrap: $109\n\nWe're currently running a special — 20% off your first spa visit! Want to book?"
+  },
+  pricing_fitness: {
+    patterns: ["fitness", "gym", "training", "workout", "class", "yoga", "personal trainer"],
+    reply: "Our fitness options:\n\n• Monthly Membership: $49/month (no contract)\n• Personal Training: $65/session\n• Group Classes: Included with membership\n• Yoga (drop-in): $15/class\n• 10-Class Pack: $120\n\nWe offer a free trial week for new members! Interested?"
+  },
+  pricing_general: {
+    patterns: ["price", "cost", "how much", "rate", "fee", "afford"],
+    reply: "Here's a quick overview of our pricing:\n\n🦷 Dental: Starting at $99 (cleanings)\n💆 Spa: Starting at $79 (massage)\n💪 Fitness: $49/month membership\n👶 Pediatric: Starting at $79\n\nWhich service are you interested in? I can give you detailed pricing."
+  },
+  booking: {
+    patterns: ["book", "appointment", "schedule", "reserve", "sign up", "available"],
+    reply: "I'd love to help you book! We have availability this week:\n\n• Tomorrow at 10:00 AM, 2:00 PM, or 4:00 PM\n• Thursday at 9:00 AM, 11:00 AM, or 3:00 PM\n• Saturday at 10:00 AM or 1:00 PM\n\nWhich service and time works best for you?"
+  },
+  insurance: {
+    patterns: ["insurance", "accept", "cover", "aetna", "blue cross", "cigna", "delta"],
+    reply: "Yes! We accept most major insurance plans including:\n\n• Aetna\n• Blue Cross Blue Shield\n• Cigna\n• Delta Dental\n• United Healthcare\n• Humana\n\nIf you're not sure if we take your plan, just tell me the name and I'll check. We also offer affordable self-pay options!"
+  },
+  dogs: {
+    patterns: ["dog", "pet", "animal", "furry", "puppy", "cat"],
+    reply: "Yes, we're pet-friendly! 🐕 Well-behaved dogs are welcome in our spa and fitness areas. We have water bowls at the entrance and a small outdoor area where your pup can relax while you're in your appointment. We just ask that dogs stay on a leash. Bring your furry friend along!"
+  },
+  location: {
+    patterns: ["where", "location", "address", "direction", "find you", "parking"],
+    reply: "We're located at 1234 South Congress Ave, Austin, TX 78704 — right in the heart of SoCo! 📍\n\nFree parking is available in our lot behind the building. We're also accessible by bus (Route 1 stops right in front).\n\nNeed directions? Just let me know where you're coming from!"
+  },
+  new_patient: {
+    patterns: ["new patient", "first time", "never been", "new client", "first visit"],
+    reply: "Welcome! We love new patients! 🎉 Here's what to expect on your first visit:\n\n1. Arrive 15 minutes early to fill out paperwork\n2. We'll do a comprehensive health assessment\n3. Your provider will create a personalized care plan\n4. First-visit special: 20% off any service!\n\nWant to book your first appointment?"
+  },
+  kids: {
+    patterns: ["kid", "child", "pediatric", "family", "baby", "toddler", "youth"],
+    reply: "We love families! 👶 Our pediatric services include:\n\n• Kid-friendly dental cleanings ($79)\n• Youth fitness programs (ages 8-16)\n• Family wellness packages (15% discount)\n• Fun, stress-free environment for kids\n\nDr. Martinez specializes in pediatric dentistry and is amazing with nervous little ones. Want to schedule a family appointment?"
+  },
+  emergency: {
+    patterns: ["emergency", "urgent", "pain", "broken", "hurt", "ache", "swollen"],
+    reply: "I'm sorry to hear that! For dental emergencies, we offer same-day appointments when available. Please call us directly at (512) 555-0199 and we'll get you in as soon as possible.\n\nIf this is a medical emergency, please call 911."
+  },
+  reviews: {
+    patterns: ["review", "rating", "recommend", "testimonial", "reputation"],
+    reply: "We're proud of our 4.9-star rating on Google with over 500 reviews! ⭐ Here's what clients say:\n\n\"Best wellness center in Austin! The staff is incredible.\" — Sarah M.\n\"My kids actually look forward to their dental visits here.\" — Mike T.\n\"The massage was life-changing. Already booked my next one.\" — Lisa R.\n\nWe'd love to earn your 5-star review too!"
+  },
+  hello: {
+    patterns: ["hello", "hi", "hey", "good morning", "good afternoon", "sup", "yo"],
+    reply: "Hey there! 👋 Welcome to Austin Family Wellness Center! How can I help you today? I can answer questions about our services, pricing, hours, or help you book an appointment."
+  },
+  thanks: {
+    patterns: ["thank", "thanks", "appreciate", "helpful", "great"],
+    reply: "You're welcome! 😊 Is there anything else I can help you with? I'm here 24/7 whenever you need us."
+  },
+  cancel: {
+    patterns: ["cancel", "reschedule", "change appointment", "move"],
+    reply: "No problem! You can cancel or reschedule up to 24 hours before your appointment with no fee. Just let me know your name and appointment date, and I'll take care of it. Or you can call us at (512) 555-0199."
+  }
+};
+
+const fallback = "That's a great question! I want to make sure I give you the right answer. Let me connect you with our team — you can call us at (512) 555-0199 or I can have someone email you back within an hour. Which do you prefer?";
+
+function findResponse(input) {
+  const lower = input.toLowerCase();
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const [key, data] of Object.entries(responses)) {
+    let score = 0;
+    for (const pattern of data.patterns) {
+      if (lower.includes(pattern)) score++;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = data.reply;
+    }
+  }
+
+  return bestScore > 0 ? bestMatch : fallback;
+}
+
+function toggleChat() {
+  const win = document.getElementById('chatWindow');
+  win.classList.toggle('open');
+}
+
+function addMessage(text, isUser) {
+  const messages = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `msg ${isUser ? 'user' : 'bot'}`;
+
+  const formatted = text.replace(/\n/g, '<br/>');
+  div.innerHTML = `<div class="bubble">${formatted}</div>`;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, true);
+  input.value = '';
+
+  // Hide quick replies after first message
+  document.getElementById('quickReplies').style.display = 'none';
+
+  // Show typing indicator
+  const typing = document.getElementById('typing');
+  typing.classList.add('show');
+
+  // Simulate typing delay (0.5-1.5 sec)
+  const delay = 500 + Math.random() * 1000;
+  setTimeout(() => {
+    typing.classList.remove('show');
+    const reply = findResponse(text);
+    addMessage(reply, false);
+  }, delay);
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+
+// Auto-open chat after 3 seconds
+setTimeout(() => {
+  document.getElementById('chatWindow').classList.add('open');
+}, 3000);
+</script>
+
+</body>
+</html>
